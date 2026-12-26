@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company integration screens</title>
+<style>
+body{margin:0}
+a{color:#1d4ed8;text-decoration:none}a:hover{color:#1e3a8a;text-decoration:underline}
+#companies .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;min-width:900px;font-size:14px}
+#companies .t th,#companies .t td{padding:14px 16px;text-align:left;border-bottom:1px solid #e5e7eb}
+#companies .t th{font-size:12px;color:#4b5563;background:#f9fafb}
+#companies .t tbody tr:last-child td{border-bottom:0}
+#mapping .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;min-width:680px;font-size:14px}
+#mapping .t th,#mapping .t td{padding:8px 16px;text-align:left;border-bottom:1px solid #e5e7eb}
+#mapping .t th{font-size:12px;color:#4b5563;background:#f9fafb}
+#mapping .t tbody tr:last-child td{border-bottom:0}
+#mapping .t select{width:100%;height:44px;border:1px solid #d1d5db;border-radius:8px;padding:0 8px;background:#fff;font-size:14px}
+#records .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;min-width:900px;font-size:14px}
+#records .t th,#records .t td{padding:14px 16px;text-align:left;border-bottom:1px solid #e5e7eb}
+#records .t th{font-size:12px;color:#4b5563;background:#f9fafb}
+#records .t tbody tr:last-child td{border-bottom:0}
+#records .t button{height:44px;padding:0 16px;border:1px solid #1d4ed8;background:#fff;color:#1d4ed8;border-radius:8px;font-weight:600}
+body{background:#f3f4f6}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 32px;background:#fff;border-bottom:1px solid #e5e7eb;font-family:system-ui,sans-serif}
+nav a{padding:10px 16px;border-radius:8px}
+nav a[aria-current]{background:#1d4ed8;color:#fff}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<nav><a href="#companies">Registered companies</a><a href="#mapping">Import column fields</a><a href="#records">Company records</a></nav>
+<section id="companies">
+<div style="background: #f3f4f6; color: #111827; font-family: system-ui, sans-serif; padding: 32px; box-sizing: border-box">
+  <div style="max-width: 1216px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+      <div>
+        <h1 style="margin: 0; font-size: 26px">Registered companies</h1>
+        <div style="color: #4b5563; font-size: 14px; margin-top: 4px">Sample data for layout only</div>
+      </div>
+      <a href="#mapping" style="background: #1d4ed8; color: #ffffff; padding: 0 20px; height: 44px; line-height: 44px; border-radius: 8px; font-weight: 600; font-size: 14px">Add company</a>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <input type="search" aria-label="Search company" placeholder="Search company name or ID" style="flex: 1 1 260px; height: 44px; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 12px; font-size: 14px">
+      <select aria-label="Filter by direction" style="height: 44px; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 12px; font-size: 14px; background: #ffffff"><option>All directions</option><option>Push out</option><option>Bring in</option></select>
+      <select aria-label="Filter by status" style="height: 44px; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 12px; font-size: 14px; background: #ffffff"><option>All statuses</option><option>Live</option><option>Testing</option><option>Setup</option></select>
+    </div>
+    <div style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; overflow-x: auto">
+      <table class="t">
+        <thead><tr><th scope="col" style="width: 20%">Company</th><th scope="col" style="width: 11%">Direction</th><th scope="col" style="width: 13%">Login method</th><th scope="col" style="width: 11%">Timing</th><th scope="col" style="width: 10%">Status</th><th scope="col" style="width: 13%">Last sync</th><th scope="col" style="width: 7%">Failed</th><th scope="col" style="width: 15%">Actions</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><div>Acme Logistics</div><div style="font-weight: 400; font-size: 12px; color: #4b5563">CMP001</div></th><td>Push out</td><td>API key</td><td>Instant</td><td><span style="background: #dcfce7; color: #14532d; padding: 4px 10px; border-radius: 99px">Live</span></td><td>26 Dec, 12:05</td><td style="color: #b91c1c; font-weight: 700">3</td><td><a href="#records">Records</a> &nbsp; <a href="#mapping">Fields</a></td></tr>
+          <tr><th scope="row"><div>Bluefield Foods</div><div style="font-weight: 400; font-size: 12px; color: #4b5563">CMP002</div></th><td>Bring in</td><td>Bearer token</td><td>Every 15 min</td><td><span style="background: #dcfce7; color: #14532d; padding: 4px 10px; border-radius: 99px">Live</span></td><td>26 Dec, 12:00</td><td>0</td><td><a href="#records">Records</a> &nbsp; <a href="#mapping">Fields</a></td></tr>
+          <tr><th scope="row"><div>Cedar Health</div><div style="font-weight: 400; font-size: 12px; color: #4b5563">CMP003</div></th><td>Push out</td><td>OAuth 2.0</td><td>End of day</td><td><span style="background: #fef3c7; color: #78350f; padding: 4px 10px; border-radius: 99px">Testing</span></td><td>25 Dec, 23:30</td><td>1</td><td><a href="#records">Records</a> &nbsp; <a href="#mapping">Fields</a></td></tr>
+          <tr><th scope="row"><div>Delta Schools</div><div style="font-weight: 400; font-size: 12px; color: #4b5563">CMP004</div></th><td>Bring in</td><td>API key</td><td>Instant</td><td><span style="background: #e5e7eb; color: #1f2937; padding: 4px 10px; border-radius: 99px">Setup</span></td><td>Not yet</td><td>0</td><td><a href="#records">Records</a> &nbsp; <a href="#mapping">Fields</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+<section id="mapping">
+<div style="background: #f3f4f6; color: #111827; font-family: system-ui, sans-serif; padding: 32px; box-sizing: border-box">
+  <div style="max-width: 1216px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+    <a href="#companies">Back to companies</a>
+    <div>
+      <h1 style="margin: 0; font-size: 26px">Import column fields: Bluefield Foods</h1>
+      <div style="color: #4b5563; font-size: 14px; margin-top: 4px">Match their columns to your standard fields. Sample data.</div>
+    </div>
+    <div style="background: #ffffff; border: 1px dashed #9ca3af; border-radius: 12px; padding: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+      <label for="f" style="font-weight: 600">Upload sample file (Excel, CSV or JSON)</label>
+      <input id="f" type="file" accept=".csv,.xlsx,.json" style="min-height: 44px">
+      <span style="color: #4b5563; font-size: 14px">Loaded: bluefield_sample.csv, 6 columns</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <div style="flex: 999 1 640px; min-width: 0; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; overflow-x: auto">
+        <table class="t">
+          <thead><tr><th scope="col" style="width: 22%">Their column</th><th scope="col" style="width: 22%">Sample value</th><th scope="col" style="width: 32%">Your standard field</th><th scope="col" style="width: 24%">Conversion</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">empCode</th><td>A-045</td><td><select aria-label="Field for empCode"><option>employeeId (required)</option><option>Do not import</option></select></td><td>Employee ID map</td></tr>
+            <tr><th scope="row">logTime</th><td>26/12/2026 09:30</td><td><select aria-label="Field for logTime"><option>punchTime (required)</option><option>Do not import</option></select></td><td>DD/MM/YYYY, IST</td></tr>
+            <tr><th scope="row">inOut</th><td>1</td><td><select aria-label="Field for inOut" id="ptype"><option value="">Select field</option><option value="punchType">punchType (required)</option><option value="skip">Do not import</option></select></td><td>1 = IN, 2 = OUT</td></tr>
+            <tr><th scope="row">machineNo</th><td>HIK-GATE-01</td><td><select aria-label="Field for machineNo"><option>deviceId</option><option>Do not import</option></select></td><td>None</td></tr>
+            <tr><th scope="row">txnNo</th><td>000123</td><td><select aria-label="Field for txnNo"><option>recordId (required)</option><option>Do not import</option></select></td><td>Add prefix ATT-</td></tr>
+            <tr><th scope="row">branchName</th><td>Delhi HO</td><td><select aria-label="Field for branchName"><option>Do not import</option><option>location</option></select></td><td>None</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="flex: 1 1 320px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 16px">Preview of one record</h2>
+        <pre style="margin: 0; background: #111827; color: #f9fafb; padding: 14px; border-radius: 8px; font-size: 13px; white-space: pre-wrap">{
+  "recordId": "ATT-000123",
+  "employeeId": "EMP045",
+  "punchType": "<span id="tv">?</span>",
+  "punchTime": "2026-12-26T09:30:00+05:30",
+  "source": "DEVICE",
+  "deviceId": "HIK-GATE-01"
+}</pre>
+        <div id="missing" style="background: #fef2f2; color: #991b1b; border-radius: 8px; padding: 12px; font-size: 14px">punchType is not mapped. Choose it for the inOut column.</div>
+        <div id="ready" hidden style="background: #f0fdf4; color: #14532d; border-radius: 8px; padding: 12px; font-size: 14px">All required fields are mapped.</div>
+        <button type="button" id="save" style="height: 44px; border: 0; border-radius: 8px; background: #1d4ed8; color: #ffffff; font-weight: 600; font-size: 14px">Save mapping</button>
+        <div id="msg" aria-live="polite" style="font-size: 14px; color: #4b5563"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+<section id="records">
+<div style="background: #f3f4f6; color: #111827; font-family: system-ui, sans-serif; padding: 32px; box-sizing: border-box">
+  <div style="max-width: 1216px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+    <a href="#companies">Back to companies</a>
+    <div>
+      <h1 style="margin: 0; font-size: 26px">Acme Logistics: attendance records</h1>
+      <div style="color: #4b5563; font-size: 14px; margin-top: 4px">26 Dec 2026. Sample data.</div>
+    </div>
+    <div style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; overflow-x: auto">
+      <table class="t">
+        <thead><tr><th scope="col" style="width: 13%">Record ID</th><th scope="col" style="width: 11%">Employee</th><th scope="col" style="width: 8%">Type</th><th scope="col" style="width: 9%">Time</th><th scope="col" style="width: 13%">Source</th><th scope="col" style="width: 11%">Sync</th><th scope="col" style="width: 23%">Reason</th><th scope="col" style="width: 12%">Action</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">ATT-000123</th><td>EMP045</td><td>IN</td><td>09:30</td><td>HIK-GATE-01</td><td><span style="background: #dcfce7; color: #14532d; padding: 4px 10px; border-radius: 99px">Sent</span></td><td>Accepted</td><td><br></td></tr>
+          <tr><th scope="row">ATT-000124</th><td>EMP999</td><td>IN</td><td>09:32</td><td>Mobile app</td><td><span style="background: #fee2e2; color: #991b1b; padding: 4px 10px; border-radius: 99px">Failed</span></td><td>Employee not found</td><td><button type="button">Resend</button></td></tr>
+          <tr><th scope="row">ATT-000125</th><td>EMP051</td><td>IN</td><td>09:41</td><td>Mobile app</td><td><span style="background: #fef3c7; color: #78350f; padding: 4px 10px; border-radius: 99px">Retrying</span></td><td>Their server timed out</td><td><button type="button">Resend</button></td></tr>
+          <tr><th scope="row">ATT-000126</th><td>EMP045</td><td>OUT</td><td>12:02</td><td>HIK-GATE-01</td><td><span style="background: #dcfce7; color: #14532d; padding: 4px 10px; border-radius: 99px">Sent</span></td><td>Accepted</td><td><br></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+<script>
+var ids=['companies','mapping','records'];
+function show(){
+  var cur=ids.indexOf(location.hash.slice(1))>-1?location.hash.slice(1):'companies';
+  ids.forEach(function(i){document.getElementById(i).hidden=i!==cur;});
+  document.querySelectorAll('nav a').forEach(function(a){
+    if(a.hash==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);show();
+function byId(i){return document.getElementById(i);}
+var ready=false;
+byId('ptype').addEventListener('change',function(e){
+  ready=e.target.value==='punchType';
+  byId('tv').textContent=ready?'IN':'?';
+  byId('missing').hidden=ready;byId('ready').hidden=!ready;byId('msg').textContent='';
+});
+byId('save').addEventListener('click',function(){
+  byId('msg').textContent=ready?'Mapping saved (demo only).':'Map all required fields first.';
+});
+</script>
+</body>
+</html>
