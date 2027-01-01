@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integration setup</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#111827;--mute:#566074;--line:#e3e8f0;--brand:#3146d3;--brand-dark:#2333a8;--soft:#eef1ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+header{background:#151c3d;color:#fff;padding:12px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+header strong{font-size:16px;margin-right:auto}
+header nav{display:flex;flex-wrap:wrap;gap:6px}
+header nav a{color:#dbe0ff;padding:10px 14px;border-radius:8px}
+header nav a:hover{background:#263066;text-decoration:none}
+header nav a[aria-current]{background:#fff;color:#151c3d;font-weight:600}
+main{max-width:1200px;margin:0 auto;padding:28px 20px}
+h1{margin:0;font-size:25px}h2{margin:0 0 12px;font-size:16px}
+.sub{color:var(--mute);margin:4px 0 0}
+.head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 1px 3px rgba(16,24,40,.06);margin-bottom:16px}
+.card.flush{padding:0;overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:16px}
+.stats .card{margin:0;padding:16px 20px}.stats b{display:block;font-size:28px;line-height:1.2}.stats span{color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:16px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px}
+input,select{height:44px;border:1px solid #cbd3e1;border-radius:9px;padding:0 12px;background:#fff;font:inherit;color:inherit;min-width:0;width:100%}
+input[type=file]{padding:9px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #a9b4ff;outline-offset:1px}
+.grow{flex:1 1 240px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;border-radius:9px;border:1px solid var(--brand);background:var(--brand);color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer}
+.btn:hover{background:var(--brand-dark);text-decoration:none}
+.btn.ghost{background:#fff;color:var(--brand)}.btn.ghost:hover{background:var(--soft)}
+table{width:100%;min-width:760px;border-collapse:collapse}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--mute);background:#f9fafd}
+tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#fafbff}
+code{font:600 13px ui-monospace,Consolas,monospace;background:var(--soft);padding:4px 8px;border-radius:6px;white-space:nowrap}
+.chip{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#e5e7eb;color:#1f2937}
+.chip.good{background:#dcfce7;color:#14532d}.chip.warn{background:#fef3c7;color:#78350f}.chip.bad{background:#fee2e2;color:#991b1b}
+.note{border-radius:9px;padding:12px;margin-bottom:12px;background:#f0fdf4;color:#14532d}.note.bad{background:#fef2f2;color:#991b1b}
+.split{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.split>:first-child{flex:999 1 640px;min-width:0}.split>:last-child{flex:1 1 320px;min-width:0}
+pre{margin:0 0 12px;background:#111827;color:#f9fafb;padding:14px;border-radius:9px;font-size:13px;white-space:pre-wrap;word-break:break-word}
+.form{max-width:640px;display:grid;gap:14px}
+.bigcode{font-size:30px;padding:10px 18px;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+fieldset{border:0;padding:0;margin:0 0 14px;min-width:0}legend{font-weight:600;padding:0;margin-bottom:6px}
+.radio{flex-direction:row;align-items:center;gap:8px;min-height:44px}.radio input{width:18px;height:18px}
+.device{border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px}.device .btn{margin-top:12px}
+table.narrow{min-width:460px}
+.note.warn{background:#fffbeb;color:#78350f}.note p{margin:6px 0 10px}.note ol{margin:6px 0 0;padding-left:20px}
+input[readonly]{background:#f3f4f6}
+</style>
+</head>
+<body>
+<header><strong>Attendance Integration</strong><nav id="nav"></nav></header>
+<main>
+<div class="head"><h1>Integration setup</h1></div>
+<form id="form">
+  <div class="card">
+    <h2>1. Organisation and integration</h2>
+    <div class="grid">
+      <label>Company name *<input id="company" readonly></label>
+      <label>Integration type *<select id="integration"><option value="Machine">Machine integration</option><option value="API">API integration</option></select></label>
+      <label id="machineBox">Machine *<select id="machine"><option>ESSL</option><option>Hikvision</option><option>ZKTeco</option></select></label>
+      <label>Direction *<select id="direction"><option>Push out</option><option>Bring in</option><option>Both</option></select></label>
+      <label>Product<input value="Attendance" readonly></label>
+    </div>
+    <fieldset class="row" id="utilityBox"><legend>Is the utility installed in their system? *</legend>
+      <label class="radio"><input type="radio" name="utility" value="Yes"> Yes, installed</label>
+      <label class="radio"><input type="radio" name="utility" value="No"> No, not installed</label>
+    </fieldset>
+    <div id="help" class="note warn" hidden></div>
+    <p id="info" class="sub" aria-live="polite"></p>
+  </div>
+  <div class="card" id="inCard">
+    <h2>Bring in: their API</h2>
+    <p class="sub">Add their test API and check that it answers.</p>
+    <div class="grid">
+      <label>Their test API URL<input id="theirUrl" type="url" pattern="https://.+" placeholder="https://api.example.com/attendance"></label>
+      <label>Security<select id="security"><option>API key</option><option>Bearer token</option><option>OAuth 2.0 access token</option><option>Basic auth</option></select></label>
+      <label id="headerBox">Header name<input id="headerName" value="x-api-key"></label>
+      <label><span id="secretLabel">API key</span><input id="secret" type="password" autocomplete="new-password"></label>
+    </div>
+    <p class="sub">The key or token is used only for this test and is not saved.</p>
+    <button type="button" class="btn ghost" id="test">Test connection</button>
+    <div id="testResult" class="note" aria-live="polite" hidden></div>
+  </div>
+  <div class="card" id="outCard">
+    <h2>Push out: our API</h2>
+    <div id="ourApi"></div>
+    <label>White-label domain (optional)<input id="domain" maxlength="120" placeholder="api.theircompany.com" pattern="([A-Za-z0-9]([A-Za-z0-9\-]*[A-Za-z0-9])?\.){2,}[A-Za-z]{2,}"></label>
+    <p class="sub">Enter a subdomain only, without https://.</p>
+    <div id="dns"></div>
+  </div>
+  <div class="card" id="deviceCard">
+    <h2>2. Devices</h2>
+    <div id="devices"></div>
+    <button type="button" class="btn ghost" id="addDevice">+ Add device</button>
+  </div>
+  <div id="error" class="note bad" role="alert" hidden></div>
+  <button class="btn" type="submit">Save and generate sync code</button>
+</form>
+<section id="done" class="card" hidden>
+  <h2 id="doneTitle"></h2>
+  <p><strong>Congratulations! Your connection process is done. Now map or add employees.</strong></p>
+  <p class="sub">Sync code</p>
+  <p><code id="code" class="bigcode"></code></p>
+  <div id="utilityNote" class="note warn" hidden></div>
+  <div id="doneApi"></div>
+  <div class="row"><button type="button" class="btn ghost" id="copy">Copy code</button><a class="btn" id="next"></a><a class="btn ghost" id="fieldsLink" hidden>Attendance field mapping</a></div>
+</section>
+</main>
+<template id="deviceRow">
+  <fieldset class="device"><legend></legend>
+    <div class="grid">
+      <label>Device ID *<input data-f="DeviceId" type="number" min="1" step="1" required></label>
+      <label>Device name *<input data-f="Device_Name" maxlength="80" required></label>
+      <label>Serial number *<input data-f="Serial_Number" maxlength="50" required></label>
+      <label>Location *<input data-f="Location" maxlength="80" required></label>
+      <label class="net">ISUP key *<input data-f="ISUPKey" type="password" autocomplete="new-password"></label>
+      <label class="net">ISUP ID *<input data-f="ISUPId" maxlength="50"></label>
+      <label class="net">IP address *<input data-f="IP" pattern="((25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(25[0-5]|2[0-4]\d|1?\d?\d)" placeholder="192.168.1.10"></label>
+      <label class="net">Port *<input data-f="Port" type="number" min="1" max="65535" step="1"></label>
+      <label>AssignSts (optional)<input data-f="AssignSts" type="number"></label>
+      <label>config_mailsts (optional)<input data-f="config_mailsts" type="number"></label>
+    </div>
+    <button type="button" class="btn ghost remove">Remove device</button>
+  </fieldset>
+</template>
+<script>
+// Demo storage: data stays in this browser only. A real app must generate and store codes on the server.
+var KEY = 'integrationDemo.v4';
+// All sample values are made up. Every organisation is already registered in the app.
+function seed(){
+  function org(id,name,code,integration,machine,direction,login,utility,status){ return {orgId:id,name:name,code:code,integration:integration,machine:machine,direction:direction,login:login,utility:utility,status:status}; }
+  function emp(orgId,empId,name,empCode,bio,number){ return {orgId:orgId,empId:empId,name:name,empCode:empCode,biometricDeviceId:bio,DOB:'',DOJ:'',Email:'',Number:number,Gender:'',Designation:'',Department:'',Address:''}; }
+  return {
+    companies:[
+      org(900101,'Acme Logistics','ACMX','Machine','ESSL','Push out','API key','Yes','Live'),
+      org(900102,'Bluefield Foods','BLFD','API','','Bring in','Bearer token','','Testing'),
+      org(900103,'Cedar Health','','','','','','','Not set up'),
+      org(900104,'Delta Schools','','','','','','','Not set up')
+    ],
+    devices:[{Id:1,DeviceId:101,Device_Name:'Main gate',Serial_Number:'DEMO-SN-0001',Location:'Delhi',OrganizationId:900101,SyncCode:'ACMX',DeviceType:'ESSL',AssignSts:2,config_mailsts:1}],
+    employees:[
+      emp(900101,500001,'Test User One','DEMO001','1','0000000001'),
+      emp(900101,500002,'Test User Two','DEMO002','','0000000002'),
+      emp(900102,500003,'Test User Three','DEMO003','','0000000003'),
+      emp(900103,500004,'Test User Four','DEMO004','','0000000004'),
+      emp(900103,500005,'Test User Five','DEMO005','','0000000005'),
+      emp(900104,500006,'Test User Six','DEMO006','','0000000006')
+    ],
+    mappings:{}
+  };
+}
+var memory = null;
+function load(){
+  if (memory) return memory;
+  try { memory = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!memory || !Array.isArray(memory.employees)) memory = seed();
+  return memory;
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(memory)); return true; } catch (e) { return false; } }
+function reload(){ memory = null; return load(); }
+function findCompany(code){ return code ? load().companies.filter(function(o){ return o.code === code; })[0] : undefined; }
+function newCode(){
+  var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ', code;
+  do {
+    var r = crypto.getRandomValues(new Uint8Array(4));
+    code = Array.from(r, function(n){ return chars[n % chars.length]; }).join('');
+  } while (findCompany(code));
+  return code;
+}
+function header(current){
+  var links = [['index.html#companies','Integrated companies'],['add-company.html','Integration setup'],['index.html#employees','Employee mapping'],['index.html#fields','Attendance field mapping'],['index.html#devices','Devices'],['index.html#attendance','Attendance']];
+  var nav = document.getElementById('nav');
+  nav.replaceChildren.apply(nav, links.map(function(l){
+    var a = document.createElement('a'); a.href = l[0]; a.textContent = l[1];
+    if (l[0] === current) a.setAttribute('aria-current','page');
+    return a;
+  }));
+}
+function el(tag, text, cls){
+  var e = document.createElement(tag);
+  if (text != null) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+function byId(id){ return document.getElementById(id); }
+function chip(text){
+  var cls = {Live:'good',Assigned:'good',Sent:'good',Testing:'warn',Retrying:'warn',Failed:'bad'}[text] || '';
+  return el('span', text, 'chip ' + cls);
+}
+function copyText(text, button){
+  var done = function(ok){ button.textContent = ok ? 'Copied' : 'Select and copy'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
+  else done(false);
+}
+</script>
+<script>
+header('add-company.html');
+var OUR_API = 'https://ubiattendanceapi.ubiattendance.com/';
+function ourApi(box, code, domain){
+  var base = domain ? 'https://' + domain + '/' : OUR_API;
+  box.replaceChildren(el('strong', 'API details to share with them'),
+    el('pre', 'Base URL: ' + base + '\nHeaders:\n  Authorization: Bearer [API KEY]\n  X-Sync-Code: ' + (code || '[CREATED ON SAVE]') + '\n  Content-Type: application/json'));
+}
+function dnsHelp(box, domain){
+  box.replaceChildren();
+  if (!domain) return;
+  box.append(el('strong', 'White-label steps'), el('p', 'They add this DNS record. Our team then adds the domain to our server and installs its SSL certificate.'),
+    el('pre', 'Type: CNAME\nName: ' + domain + '\nValue: ubiattendanceapi.ubiattendance.com'));
+}
+function bringsIn(){ return byId('direction').value !== 'Push out'; }
+function pushesOut(){ return byId('direction').value !== 'Bring in'; }
+function directionRefresh(){
+  byId('inCard').hidden = !bringsIn(); byId('outCard').hidden = !pushesOut();
+  byId('theirUrl').disabled = !bringsIn(); byId('domain').disabled = !pushesOut();
+  var type = byId('security').value;
+  byId('headerBox').hidden = type !== 'API key';
+  byId('secretLabel').textContent = type === 'API key' ? 'API key' : type === 'Basic auth' ? 'username:password' : 'Token';
+  var domain = byId('domain').value.trim(), valid = byId('domain').checkValidity() ? domain : '';
+  ourApi(byId('ourApi'), selected().code, valid); dnsHelp(byId('dns'), valid);
+}
+function utilityHelp(box, code){
+  var ol = el('ol');
+  ['Download the utility from [UTILITY DOWNLOAD LINK].',
+   'Install it on a Windows computer on the same network as the machine. Keep that computer on.',
+   code ? 'Open the utility and enter the sync code ' + code + '.' : 'Save this form to get the sync code, then enter it in the utility.',
+   'Add the machine using its serial number and network details.',
+   'Run a test punch and check that it appears under Attendance.'].forEach(function(t){ ol.append(el('li', t)); });
+  box.replaceChildren(el('strong', 'Utility is not installed'),
+    el('p', 'Why it is needed: the utility reads punches from the machine on your network and sends them to our server. Until it is installed, attendance may not sync.'),
+    el('strong', 'How to install'), ol);
+}
+var data = load();
+var wanted = Number(new URLSearchParams(location.search).get('org')) || data.current;
+var orgId = (data.companies.filter(function(o){ return o.orgId === wanted; })[0] || data.companies.filter(function(o){ return !o.code; })[0] || data.companies[0]).orgId;
+function selected(){ return data.companies.filter(function(o){ return o.orgId === orgId; })[0]; }
+function isMachine(){ return byId('integration').value === 'Machine'; }
+function savedCount(){ var o = selected(); return data.devices.filter(function(d){ return d.OrganizationId === o.orgId && d.DeviceType === byId('machine').value; }).length; }
+function styleRow(row){
+  var net = byId('machine').value !== 'ESSL';
+  row.querySelector('legend').textContent = byId('machine').value + ' device';
+  row.querySelectorAll('.net').forEach(function(l){ l.hidden = !net; var i = l.querySelector('input'); i.required = net; i.disabled = !net; });
+}
+function refresh(){
+  var m = isMachine();
+  ['machineBox','utilityBox','deviceCard'].forEach(function(i){ byId(i).hidden = !m; });
+  byId('deviceCard').querySelectorAll('input').forEach(function(i){ i.disabled = !m; });
+  document.querySelectorAll('input[name=utility]').forEach(function(r){ r.required = m; });
+  if (m) document.querySelectorAll('.device').forEach(styleRow);
+  directionRefresh();
+  var o = selected(), no = m && document.querySelector('input[name=utility][value=No]').checked;
+  byId('help').hidden = !no;
+  if (no) utilityHelp(byId('help'), o.code);
+  byId('info').textContent = (o.code ? 'This organisation already has sync code ' + o.code + '. It will not change.' : 'No sync code yet.') + (m ? ' Saved ' + byId('machine').value + ' devices: ' + savedCount() + '.' : '');
+}
+function loadOrg(){
+  var o = selected();
+  byId('integration').value = o.integration || 'Machine';
+  byId('machine').value = o.machine || 'ESSL';
+  byId('direction').value = o.direction || 'Push out';
+  byId('theirUrl').value = o.theirUrl || ''; byId('security').value = o.security || 'API key';
+  byId('headerName').value = o.headerName || 'x-api-key'; byId('domain').value = o.domain || '';
+  document.querySelectorAll('input[name=utility]').forEach(function(r){ r.checked = r.value === o.utility; });
+  byId('devices').replaceChildren();
+  refresh();
+}
+byId('company').value = selected().name;
+byId('integration').onchange = byId('machine').onchange = refresh;
+document.querySelectorAll('input[name=utility]').forEach(function(r){ r.onchange = refresh; });
+function testMessage(text, bad){ var box = byId('testResult'); box.hidden = false; box.className = 'note' + (bad ? ' bad' : ''); box.textContent = text; }
+var testRun = 0;
+function clearTest(){ testRun++; byId('testResult').hidden = true; }
+byId('direction').onchange = byId('domain').oninput = directionRefresh;
+byId('security').onchange = function(){ byId('secret').value = ''; clearTest(); directionRefresh(); };
+byId('theirUrl').oninput = byId('secret').oninput = byId('headerName').oninput = clearTest;
+byId('test').onclick = async function(){
+  clearTest();
+  var run = testRun, url = byId('theirUrl').value.trim(), secret = byId('secret').value, type = byId('security').value, headers = {};
+  if (!/^https:\/\//i.test(url) || !byId('theirUrl').checkValidity()) return testMessage('Enter a full URL that starts with https://', true);
+  if (!secret) return testMessage('Enter the key or token for this test.', true);
+  try {
+    if (type === 'API key') headers[byId('headerName').value.trim()] = secret;
+    else headers.Authorization = type === 'Basic auth' ? 'Basic ' + btoa(secret) : 'Bearer ' + secret;
+    testMessage('Testing...');
+    var response = await fetch(url, {headers:headers, signal:AbortSignal.timeout(10000), redirect:'error'});
+    if (run !== testRun) return;
+    testMessage(response.ok ? 'Connected. Their API answered with status ' + response.status + '.' : 'Their API answered with status ' + response.status + '. Check the URL and security details.', !response.ok);
+  } catch (error) {
+    if (run === testRun) testMessage('No readable answer. The URL may be wrong or unreachable, or their API blocks calls from a browser (CORS). Test again from your server.', true);
+  }
+};
+byId('addDevice').onclick = function(){
+  var row = byId('deviceRow').content.firstElementChild.cloneNode(true);
+  row.querySelector('.remove').onclick = function(){ row.remove(); };
+  byId('devices').append(row); styleRow(row);
+};
+function fail(text){ byId('error').textContent = text; byId('error').hidden = false; }
+byId('form').addEventListener('submit', function(e){
+  e.preventDefault();
+  byId('error').hidden = true;
+  var m = isMachine(), type = byId('machine').value;
+  data = reload();
+  var org = selected(), devices = [];
+  var rows = m ? document.querySelectorAll('#devices .device') : [];
+  if (m && !rows.length && !savedCount()) return fail('Add at least one ' + type + ' device.');
+  var ids = data.devices.map(function(d){ return d.DeviceId; }), serials = data.devices.map(function(d){ return d.Serial_Number.toUpperCase(); });
+  for (var i = 0; i < rows.length; i++) {
+    var d = {DeviceType:type};
+    rows[i].querySelectorAll('[data-f]').forEach(function(x){ if (!x.disabled) d[x.dataset.f] = x.type === 'number' ? (x.value === '' ? '' : Number(x.value)) : x.value.trim(); });
+    if (!d.Device_Name || !d.Serial_Number || !d.Location) return fail('Fill in the name, serial number and location for every device.');
+    if (ids.indexOf(d.DeviceId) > -1) return fail('Device ID ' + d.DeviceId + ' is already used.');
+    if (serials.indexOf(d.Serial_Number.toUpperCase()) > -1) return fail('Serial number ' + d.Serial_Number + ' is already used.');
+    // The demo never stores the ISUP key. The real backend should store it encrypted.
+    if (type !== 'ESSL') { if (!d.ISUPKey || !d.ISUPId) return fail('Enter the ISUP key and ISUP ID.'); delete d.ISUPKey; }
+    ids.push(d.DeviceId); serials.push(d.Serial_Number.toUpperCase()); devices.push(d);
+  }
+  if (!org.code) org.code = newCode();
+  org.integration = byId('integration').value; org.machine = m ? type : ''; org.direction = byId('direction').value;
+  org.theirUrl = bringsIn() ? byId('theirUrl').value.trim() : ''; org.security = bringsIn() ? byId('security').value : ''; org.headerName = bringsIn() ? byId('headerName').value.trim() : '';
+  org.domain = pushesOut() ? byId('domain').value.trim() : '';
+  byId('secret').value = '';
+  org.utility = m ? document.querySelector('input[name=utility]:checked').value : '';
+  if (org.status === 'Not set up') org.status = 'Setup';
+  devices.forEach(function(d){
+    d.Id = Math.max.apply(null, [0].concat(data.devices.map(function(x){ return x.Id; }))) + 1;
+    d.OrganizationId = org.orgId; d.SyncCode = org.code; data.devices.push(d);
+  });
+  data.current = org.orgId;
+  if (!save()) { reload(); return fail('This browser blocked storage, so nothing was saved.'); }
+  byId('doneTitle').textContent = org.name + ' saved';
+  byId('code').textContent = org.code;
+  byId('utilityNote').hidden = org.utility !== 'No';
+  if (org.utility === 'No') utilityHelp(byId('utilityNote'), org.code);
+  if (org.direction !== 'Bring in') ourApi(byId('doneApi'), org.code, org.domain);
+  byId('next').textContent = 'Map / add employees';
+  byId('next').href = 'index.html?org=' + org.orgId + '#employees';
+  byId('fieldsLink').hidden = m;
+  byId('fieldsLink').href = 'index.html?org=' + org.orgId + '#fields';
+  byId('copy').onclick = function(){ copyText(org.code, this); };
+  byId('form').hidden = true; byId('done').hidden = false;
+});
+loadOrg();
+</script>
+</body>
+</html>
